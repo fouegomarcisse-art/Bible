@@ -271,7 +271,7 @@ mark{background:#ffe27a;color:#222}
 .d_terms .d_dt,.d_dt{color:var(--dg)}
 .d_ref{color:var(--dg);font-weight:700}
 .d_phrase-clarification-title,.d_study-topic,.d_example-topic-title,.d_luke-meaning-title{color:var(--dg)}
-.vp{scroll-margin-top:122px}
+.vp{scroll-margin-top:0}
 /* Kommentar im Referenz-Layout: nummerierte Kästchen, fette Titel, Blocksatz, grüne Links */
 .rs details{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:16px 0 0!important}
 .rs details.act{border-left:3px solid var(--acc)!important;padding-left:8px}
@@ -946,7 +946,7 @@ async function vBible(){
   r.addEventListener("contextmenu",e=>{e.preventDefault();go()});r.addEventListener("click",e=>{if(r._lp){r._lp=0;e.stopPropagation();e.preventDefault()}},true)});
  main.querySelectorAll(".vp").forEach(el=>el.onclick=e=>{if(e.target.closest("a.sn"))return;const v=+el.dataset.v;const now=Date.now();if(el._lt&&now-el._lt<320&&!e.target.closest("a.vr")){el._lt=0;main.querySelectorAll(".vb2").forEach(x=>x.remove());copyVerse(per,v);return}el._lt=now;S.v=v;save();
   main.querySelectorAll(".vp.sel").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");verseBar(v,hl[v]||0,bm.has(v),per)});
- if(S.autoScroll){const cv=main.querySelector('.vp[data-v="'+S.v+'"]');if(cv){main.querySelectorAll(".vp.sel").forEach(x=>x.classList.remove("sel"));cv.classList.add("sel");const go=()=>cv.scrollIntoView({block:"start"});go();setTimeout(go,120)}S.autoScroll=false}}
+ if(S.autoScroll){const cv=main.querySelector('.vp[data-v="'+S.v+'"]');if(cv){main.querySelectorAll(".vp.sel").forEach(x=>x.classList.remove("sel"));cv.classList.add("sel");const go=()=>{const hb=document.querySelector("#rb2"),vb=document.querySelector("#vbar");let top=0;[hb,vb].forEach(e=>{if(e&&e.offsetHeight&&getComputedStyle(e).display!=="none")top=Math.max(top,e.getBoundingClientRect().bottom)});if(!top){const br=document.querySelector("#bar");top=br?br.getBoundingClientRect().bottom:122}scrollTo(0,Math.max(0,scrollY+cv.getBoundingClientRect().top-top-8))};go();setTimeout(go,120);setTimeout(go,450)}S.autoScroll=false}}
 
 /* ===== Wort-Markierungen: Textmarker, Unterstreichen, Textfarbe ===== */
 const WH=["#ffe27a","#b9f0b0","#b6dcff","#ffc2dc","#ffb86b"],WC=["#c0392b","#1f6fb5","#1f8a4c","#8e44ad","#d35400","#111111"];
@@ -1387,6 +1387,7 @@ const CAT=[
  {file:"bridges-ps119.json",type:"comm",title:"Exposition of Psalm 119 – Charles Bridges",short:"Bridges",desc:"Verse by verse through Psalm 119.",mb:0.9},
  {file:"candlish-1john.json",type:"comm",title:"The First Epistle of John – Robert Candlish",short:"Candlish",desc:"46 lectures on the First Epistle of John.",mb:1.1},
  {file:"Deep-Bible-Commentary.json",type:"comm",title:"Deep Bible Commentary",short:"Deep",desc:"Verse-by-verse deep study of the whole New Testament: phrase studies, renderings and plain-language notes. One single file – import it once from your device (Menu → Import).",mb:96},
+ {file:"NT-Expanded-Version.json",type:"comm",lang:"Commentaries",title:"NT Expanded Reading Version",short:"NT Reading",desc:"Verse-by-verse notes with word studies, chapter overviews, introductions and study aids for Matthew, Mark, Luke, John, Acts 1, Galatians, Ephesians, Philippians, Colossians, James and 1 Peter. AI-written (Claude).",mb:4.6},
  {file:"NT-Phone-Edition-Expanded.json",type:"comm",lang:"Commentaries",title:"NT Phone Edition – Expanded",short:"NT Expanded",desc:"The full New Testament study commentary in its expanded edition: brief, phrase by phrase, plain terms, deeper studies. One large file – import it once from your device (Menu → Import).",mb:85},
  {file:"headings-nlt.json",type:"heads",title:"Section headings (from NLT Study Bible)",short:"Headings",desc:"Section titles for the whole Bible (2,400 headings), shown above passages in any Bible.",mb:0.1},
  {file:"macarthur-nt.json",parts:["macarthur-nt.json.gz"],type:"comm",title:"MacArthur New Testament Commentary",short:"MacArthur",desc:"Verse-by-verse commentary on the New Testament (1,175 sections).",mb:11},
@@ -1409,6 +1410,8 @@ const CAT=[
  {file:"baptism-of-fire.json",type:"other",lang:"Books",title:"The Baptism of Fire",short:"Baptism of Fire",desc:"John Anosike.",mb:0.1},
  {file:"tmov.json",type:"other",lang:"Books",title:"The Mystery of Venoms",short:"Venoms",desc:"Ikechukwu John Anosike.",mb:0.1},
  {file:"atti.json",type:"other",lang:"Books",title:"ATTI (testimonies & modules)",short:"ATTI",desc:"Spirit Revelation Ecclesia.",mb:0.1},
+ {file:"immortality.json",type:"other",lang:"Books",title:"Immortality: Death Impossible (Vol. 1)",short:"Immortality",desc:"John Ikechukwu Anosike.",mb:0.1},
+ {file:"deliverance-covenants.json",type:"other",lang:"Books",title:"Deliverance from Demonic Covenants (scanned, OCR)",short:"Deliverance",desc:"Rev. James A. Solomon.",mb:0.7},
  {file:"demonology.json",type:"other",lang:"Books",title:"Demonology (scanned, OCR)",short:"Demonology",desc:"Pastor John Anosike.",mb:0.3},
  {file:"davenant-colossians.json",type:"other",lang:"Books",title:"Davenant – Exposition of Colossians",short:"Davenant Col.",desc:"Bishop John Davenant, verse-by-verse lectures on Colossians (2 volumes, 1831 translation). Scanned text with OCR errors.",mb:2.7},
  {file:"davenant-determinations.json",type:"other",lang:"Books",title:"Davenant – Determinations of Certain Theological Questions",short:"Davenant",desc:"John Davenant, theological questions.",mb:0.8},
