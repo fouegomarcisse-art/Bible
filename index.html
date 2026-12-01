@@ -330,14 +330,12 @@ mark{background:#ffe27a;color:#222}
 .cm .nx-sl li{padding:.4em .75em;margin:.3em 0;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:.92em}
 .cm h4{color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:.2em;margin:1.1em 0 .5em}
 
-/* NT Commentary – Plainer: readability */
-.cm .pl .d_c{margin:.6em 0;padding:.05em 0 .05em .75em;border-left:2px solid var(--line);text-align:left;text-indent:0;hyphens:manual}
-.cm .pl .d_c strong{color:var(--acc)}
-.cm .pl .d_c em{color:color-mix(in srgb,#3f86b5 85%,var(--fg))}
-.cm .pl .d_vnum{display:inline-block;font:700 .72em var(--ffam);color:#fff;background:#b8923a;border-radius:99px;padding:.1em .6em;margin-right:.3em;vertical-align:.1em}
-.cm .pl .d_c:first-child{border-left:3px solid #b8923a;background:color-mix(in srgb,#b8923a 10%,var(--bg));padding:.55em .8em;border-radius:6px}
-.cm .pl .d_sub,.cm .pl h4{color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:.2em;margin:1.1em 0 .5em}
+/* NT Commentary – Plainer: same structure as the Reading edition */
+.cm .pl .nx-w strong,.cm .pl .nx-c strong:first-child{color:var(--acc)}
+.cm .pl .nx-w em,.cm .pl .nx-c em{color:color-mix(in srgb,#3f86b5 85%,var(--fg))}
 .cm .pl .d_sref{color:#1f8a3a;text-decoration:underline}
+.cm .pl .nx-ov h2,.cm .pl .nx-ov h3,.cm .pl .nx-ov h4{color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:.2em;margin:.9em 0 .4em;font-size:1.05em}
+.cm .pl .nx-ov p{margin:.4em 0;text-align:left;text-indent:0}
 </style>
 </head>
 <body>
@@ -445,6 +443,7 @@ async function bulkEnts(arr){if(!db){for(const x of arr)mem.ents.push(x);return}
 async function entsBC0(mod,b,c){return db?R(st("ents").index("bc").getAll(IDBKeyRange.only([mod,b,c]))):mem.ents.filter(e=>e.mod===mod&&e.book===b&&e.chap===c)}
 const tl=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").length;
 async function entsBC(mod,b,c){const es=await entsBC0(mod,b,c);
+ if(b>=39){const m0=typeof MODS!=="undefined"&&MODS.find(x=>x.id===mod);if(m0&&m0.type==="comm"&&m0.src!=="NT-Commentary-Plainer-2.json")return []}
  try{const m=typeof MODS!=="undefined"&&MODS.find(x=>x.id===mod);if(!m||m.type!=="comm"||m.src!=="ntcomplete.json"||b<39)return es;
   const dm=MODS.find(x=>x.src==="Deep-Bible-Commentary.json"||x.src==="ntdeepstudy.json");if(!dm)return es;
   const ds=await entsBC0(dm.id,b,c);if(!ds.length)return es;
@@ -1349,14 +1348,14 @@ const BUNDLE=["kjv-strongs.json","lsg1910.json","strongs.json"];
 async function installBundle(msg){for(const f of BUNDLE){const c=CAT.find(x=>x.file===f);if(!c||MODS.some(m=>m.src===f))continue;const mod=await installCat(c,msg);MODS=(await allOf("mods")).sort((a,b)=>a.added-b.added);if(mod.type==="bible"&&mods("bible").length===1)S.sel[mod.id]=true}save()}
 let AIRUN=false;
 async function autoInstallAll(){if(AIRUN)return;AIRUN=true;
- for(const m of MODS.filter(m=>m.src==="NT-Expanded-Version.json")){try{await delMod(m.id)}catch(e){}}MODS=MODS.filter(m=>m.src!=="NT-Expanded-Version.json");
+ const GONE=["candlish-1john.json", "alexander-hebrews.json", "nivac-pauline.json", "hodge-romans.json", "carson-matthew.json", "macarthur-nt.json", "Deep-Bible-Commentary.json", "NT-Reading-Edition.json", "NT-Phone-Edition-Expanded.json", "NT-Expanded-Version.json", "NT-Commentary-Plainer.json", "ntcomplete.json", "ntdeepstudy.json"];for(const m of MODS.filter(m=>GONE.includes(m.src))){try{await delMod(m.id)}catch(e){}}MODS=MODS.filter(m=>!GONE.includes(m.src));
  const big=CAT.filter(c=>c.mb>=25),list=[...BUNDLE.map(f=>CAT.find(c=>c.file===f)),...CAT].filter((c,i,a)=>c&&c.mb<25&&a.indexOf(c)===i&&!MODS.some(m=>m.src===c.file));
  let ov=$("#aiov");if(!ov){ov=document.createElement("div");ov.id="aiov";document.body.append(ov)}
  const fail=[];let n=0;const tot=list.length;
  const ui=(t)=>{ov.innerHTML=`<div class="aic"><h3>Installing your library</h3><p class="mut">All Bibles, commentaries, lexicons and books are loaded once and then work offline. Keep the app open.</p><div class="pb2"><i style="width:${Math.round(n/Math.max(1,tot)*100)}%"></i></div><p><b>${n} / ${tot}</b></p><p class="mut" style="min-height:2.6em">${esc(t||"")}</p><button id="aix">Hide</button></div>`;const x=$("#aix");if(x)x.onclick=()=>ov.style.display="none"};
  ov.style.display="flex";ui("Starting …");
  for(const c of list){try{const mod=await installCat(c,t=>ui(t));MODS=(await allOf("mods")).sort((a,b)=>a.added-b.added);if(mod.type==="bible"&&!Object.keys(S.sel||{}).length)S.sel[mod.id]=true;if(n===0)drawAll()}catch(e){fail.push(c.title+": "+e.message)}n++;ui(c.title+" ✓")}
- S.ai=fail.length?S.ai:CAT.length+"v3";save();AIRUN=false;
+ {const pm=MODS.find(m=>m.src==="NT-Commentary-Plainer-2.json");if(pm&&!MODS.some(m=>m.id===S.cm)){S.cm=pm.id;S.cs={}}}S.ai=fail.length?S.ai:CAT.length+"v5";save();AIRUN=false;
  const bl=big.filter(c=>!MODS.some(m=>m.src===c.file));
  ov.innerHTML=`<div class="aic"><h3>${fail.length?"Done, with problems":"Library ready ✓"}</h3><p>${n-fail.length} of ${tot} installed.</p>${fail.length?`<p class="mut">${fail.slice(0,5).map(esc).join("<br>")}</p>`:""}${bl.length?`<p class="mut">Large files that must be imported from your device (Menu → Import): ${bl.map(c=>esc(c.file)).join(", ")}.</p>`:""}<button class="p" id="aix">Open</button></div>`;
  $("#aix").onclick=()=>{ov.remove();S.autoScroll=true;drawAll()}}
@@ -1412,20 +1411,11 @@ const CAT=[
  {file:"nlt-notes.json",type:"comm",title:"NLT Study Bible – Study notes",short:"NLT-N",desc:"18,500 notes + book introductions from your NLT Study Bible.",mb:7.2},
  {file:"amp-notes.json",type:"comm",title:"Amplified Study Bible – Notes",short:"AMP-N",desc:"6,300 notes from your Amplified Study Bible.",mb:2.0},
  {file:"bridges-ps119.json",type:"comm",title:"Exposition of Psalm 119 – Charles Bridges",short:"Bridges",desc:"Verse by verse through Psalm 119.",mb:0.9},
- {file:"candlish-1john.json",type:"comm",title:"The First Epistle of John – Robert Candlish",short:"Candlish",desc:"46 lectures on the First Epistle of John.",mb:1.1},
- {file:"Deep-Bible-Commentary.json",type:"comm",title:"Deep Bible Commentary",short:"Deep",desc:"Verse-by-verse deep study of the whole New Testament: phrase studies, renderings and plain-language notes. One single file – import it once from your device (Menu → Import).",mb:96},
- {file:"NT-Reading-Edition.json",type:"comm",lang:"Commentaries",title:"NT Expanded Reading Version",short:"NT Reading",desc:"Complete New Testament, all 27 books: KJV verse, word notes, commentary, chapter overviews, introductions and study aids. AI-written (Claude), so check important points against a trusted commentary.",mb:12.3},
- {file:"NT-Phone-Edition-Expanded.json",type:"comm",lang:"Commentaries",title:"NT Phone Edition – Expanded",short:"NT Expanded",desc:"The full New Testament study commentary in its expanded edition: brief, phrase by phrase, plain terms, deeper studies. One large file – import it once from your device (Menu → Import).",mb:85},
  {file:"headings-nlt.json",type:"heads",title:"Section headings (from NLT Study Bible)",short:"Headings",desc:"Section titles for the whole Bible (2,400 headings), shown above passages in any Bible.",mb:0.1},
- {file:"NT-Commentary-Plainer.json",parts:["NT-Commentary-Plainer.json.gz"],type:"comm",lang:"Commentaries",title:"NT Commentary – Plainer",short:"Plainer",desc:"The full-length New Testament commentary in plainer language: verse-by-verse notes for all 27 books, with word notes and cross-references. AI-written (Claude); check important points against a trusted commentary.",mb:8},
- {file:"macarthur-nt.json",parts:["macarthur-nt.json.gz"],type:"comm",title:"MacArthur New Testament Commentary",short:"MacArthur",desc:"Verse-by-verse commentary on the New Testament (1,175 sections).",mb:11},
- {file:"alexander-hebrews.json",type:"comm",title:"Eric Alexander – Exposition of Hebrews",short:"Alexander",desc:"Sermons on Hebrews.",mb:0.7},
+ {file:"NT-Commentary-Plainer-2.json",parts:["NT-Commentary-Plainer-2.json.gz"],type:"comm",lang:"Commentaries",title:"NT Commentary – Plainer",short:"Plainer",desc:"The full-length New Testament commentary in plainer language: verse-by-verse notes for all 27 books, with word notes and cross-references. AI-written (Claude); check important points against a trusted commentary.",mb:8},
  {file:"nivac-psalms2.json",type:"comm",title:"NIV Application Commentary – Psalms Vol. 2",short:"NIVAC-Ps2",desc:"Psalms 42–106.",mb:3},
  {file:"nivac-pentateuch.json",type:"comm",title:"NIV Application Commentary – Pentateuch",short:"NIVAC-Pent",desc:"Genesis, Exodus, Leviticus, Numbers, Deuteronomy.",mb:8.5},
- {file:"nivac-pauline.json",type:"comm",title:"NIV Application Commentary – Pauline Epistles",short:"NIVAC-Paul",desc:"Romans to Philemon.",mb:9},
  {file:"bridges-proverbs.json",type:"comm",title:"Charles Bridges – Exposition of Proverbs",short:"Prov-Bridges",desc:"Verse-by-verse commentary on Proverbs.",mb:1.4},
- {file:"hodge-romans.json",type:"comm",title:"Charles Hodge – Commentary on Romans",short:"Hodge",desc:"Classic Reformed commentary on Romans.",mb:1.7},
- {file:"carson-matthew.json",type:"comm",title:"D. A. Carson – Matthew",short:"Carson",desc:"Expositor's Bible Commentary on Matthew.",mb:2.6},
  {file:"nivac-numbers.json",type:"comm",title:"NIV Application Commentary – Numbers",short:"NIVAC-Num",desc:"Roy Gane / Dennis Cole, Numbers.",mb:1.7},
  {file:"nivac-chronicles.json",type:"comm",title:"NIV Application Commentary – 1 & 2 Chronicles",short:"NIVAC-Chr",desc:"1 and 2 Chronicles.",mb:1.3},
  {file:"nivac-prophets.json",type:"comm",title:"NIV Application Commentary – Major Prophets",short:"NIVAC-Proph",desc:"Isaiah, Jeremiah, Lamentations, Ezekiel, Daniel.",mb:5.8},
@@ -1619,7 +1609,7 @@ openDB().then(async()=>{MODS=(await allOf("mods")).sort((a,b)=>a.added-b.added);
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  try{if(location.protocol.startsWith("http")&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
  S.autoScroll=true;bindFrame();auBind();trBind();drawAll();
- if(S.ai!==CAT.length+"v3"&&location.protocol.startsWith("http"))setTimeout(autoInstallAll,400);
+ if(S.ai!==CAT.length+"v5"&&location.protocol.startsWith("http"))setTimeout(autoInstallAll,400);
  window.__bs={importJson,installCat,CAT,parseRef,parseChap,S,get MODS(){return MODS},importEpub,importText,allOf}});
 
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
