@@ -447,7 +447,7 @@ async function bulkEnts(arr){if(!db){for(const x of arr)mem.ents.push(x);return}
 async function entsBC0(mod,b,c){return db?R(st("ents").index("bc").getAll(IDBKeyRange.only([mod,b,c]))):mem.ents.filter(e=>e.mod===mod&&e.book===b&&e.chap===c)}
 const tl=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").length;
 async function entsBC(mod,b,c){const es=await entsBC0(mod,b,c);
- if(b>=39){const m0=typeof MODS!=="undefined"&&MODS.find(x=>x.id===mod);if(m0&&m0.type==="comm"&&m0.src!=="NT-Commentary-Plainer-2.json")return []}
+ if(b>=39){const m0=typeof MODS!=="undefined"&&MODS.find(x=>x.id===mod);if(m0&&m0.type==="comm"&&!["NT-Commentary-Plainer-2.json","NT-Expanded-Bible-Study.json"].includes(m0.src))return []}
  try{const m=typeof MODS!=="undefined"&&MODS.find(x=>x.id===mod);if(!m||m.type!=="comm"||m.src!=="ntcomplete.json"||b<39)return es;
   const dm=MODS.find(x=>x.src==="Deep-Bible-Commentary.json"||x.src==="ntdeepstudy.json");if(!dm)return es;
   const ds=await entsBC0(dm.id,b,c);if(!ds.length)return es;
@@ -1359,7 +1359,7 @@ async function autoInstallAll(){if(AIRUN)return;AIRUN=true;
  const ui=(t)=>{ov.innerHTML=`<div class="aic"><h3>Installing your library</h3><p class="mut">All Bibles, commentaries, lexicons and books are loaded once and then work offline. Keep the app open.</p><div class="pb2"><i style="width:${Math.round(n/Math.max(1,tot)*100)}%"></i></div><p><b>${n} / ${tot}</b></p><p class="mut" style="min-height:2.6em">${esc(t||"")}</p><button id="aix">Hide</button></div>`;const x=$("#aix");if(x)x.onclick=()=>ov.style.display="none"};
  ov.style.display="flex";ui("Starting …");
  for(const c of list){try{const mod=await installCat(c,t=>ui(t));MODS=(await allOf("mods")).sort((a,b)=>a.added-b.added);if(mod.type==="bible"&&!Object.keys(S.sel||{}).length)S.sel[mod.id]=true;if(n===0)drawAll()}catch(e){fail.push(c.title+": "+e.message)}n++;ui(c.title+" ✓")}
- {const pm=MODS.find(m=>m.src==="NT-Commentary-Plainer-2.json");if(pm&&!MODS.some(m=>m.id===S.cm)){S.cm=pm.id;S.cs={}}}S.ai=fail.length?S.ai:CAT.length+"v5";save();AIRUN=false;
+ {const pm=MODS.find(m=>m.src==="NT-Commentary-Plainer-2.json");if(pm&&!MODS.some(m=>m.id===S.cm)){S.cm=pm.id;S.cs={}}}S.ai=fail.length?S.ai:CAT.length+"v6";save();AIRUN=false;
  const bl=big.filter(c=>!MODS.some(m=>m.src===c.file));
  ov.innerHTML=`<div class="aic"><h3>${fail.length?"Done, with problems":"Library ready ✓"}</h3><p>${n-fail.length} of ${tot} installed.</p>${fail.length?`<p class="mut">${fail.slice(0,5).map(esc).join("<br>")}</p>`:""}${bl.length?`<p class="mut">Large files that must be imported from your device (Menu → Import): ${bl.map(c=>esc(c.file)).join(", ")}.</p>`:""}<button class="p" id="aix">Open</button></div>`;
  $("#aix").onclick=()=>{ov.remove();S.autoScroll=true;drawAll()}}
@@ -1416,6 +1416,7 @@ const CAT=[
  {file:"amp-notes.json",type:"comm",title:"Amplified Study Bible – Notes",short:"AMP-N",desc:"6,300 notes from your Amplified Study Bible.",mb:2.0},
  {file:"bridges-ps119.json",type:"comm",title:"Exposition of Psalm 119 – Charles Bridges",short:"Bridges",desc:"Verse by verse through Psalm 119.",mb:0.9},
  {file:"headings-nlt.json",type:"heads",title:"Section headings (from NLT Study Bible)",short:"Headings",desc:"Section titles for the whole Bible (2,400 headings), shown above passages in any Bible.",mb:0.1},
+ {file:"NT-Expanded-Bible-Study.json",type:"comm",lang:"Commentaries",title:"NT Expanded Bible Study",short:"NT Study",desc:"Complete New Testament, all 27 books: KJV verse, word-by-word notes with Greek, chapter overviews, expanded chapter studies, introductions and study aids. AI-written (Claude), so compare important points with a trusted commentary.",mb:14},
  {file:"NT-Commentary-Plainer-2.json",parts:["NT-Commentary-Plainer-2.json.gz"],type:"comm",lang:"Commentaries",title:"NT Commentary – Plainer",short:"Plainer",desc:"The full-length New Testament commentary in plainer language: verse-by-verse notes for all 27 books, with word notes and cross-references. AI-written (Claude); check important points against a trusted commentary.",mb:8},
  {file:"nivac-psalms2.json",type:"comm",title:"NIV Application Commentary – Psalms Vol. 2",short:"NIVAC-Ps2",desc:"Psalms 42–106.",mb:3},
  {file:"nivac-pentateuch.json",type:"comm",title:"NIV Application Commentary – Pentateuch",short:"NIVAC-Pent",desc:"Genesis, Exodus, Leviticus, Numbers, Deuteronomy.",mb:8.5},
@@ -1613,7 +1614,7 @@ openDB().then(async()=>{MODS=(await allOf("mods")).sort((a,b)=>a.added-b.added);
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  try{if(location.protocol.startsWith("http")&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
  S.autoScroll=true;bindFrame();auBind();trBind();drawAll();
- if(S.ai!==CAT.length+"v5"&&location.protocol.startsWith("http"))setTimeout(autoInstallAll,400);
+ if(S.ai!==CAT.length+"v6"&&location.protocol.startsWith("http"))setTimeout(autoInstallAll,400);
  window.__bs={importJson,installCat,CAT,parseRef,parseChap,S,get MODS(){return MODS},importEpub,importText,allOf}});
 
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
