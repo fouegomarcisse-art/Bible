@@ -191,6 +191,10 @@ summary .r{color:var(--ref);margin-right:6px}
 .gb{background:none;border:0;border-bottom:1px solid #ffffff14;color:#fff;font-weight:600;font-size:16px;padding:17px 2px;border-radius:0}
 .gb.cur{color:#ff5c8a}
 .pl{background:var(--bg)}.pr{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 16px;color:var(--fg,inherit)}.pr b{display:block;font-size:19px;font-weight:500}.pr small{display:block;font-size:14px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:78vw}.pr i{font-style:normal;color:var(--acc);font-size:26px}
+#aapop{position:fixed;z-index:40;top:calc(120px + env(safe-area-inset-top));right:12px;width:min(300px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 8px 30px #0004;display:flex;flex-direction:column;gap:8px}
+#aapop .aar{display:flex;align-items:center;gap:6px}#aapop .aar>span{flex:1;color:var(--fg)}#aapop .aar b{flex:1;text-align:center;color:var(--fg)}
+#aapop button{flex:1;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;font-size:15px}
+#aapop button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .mi{display:block;width:100%;background:var(--navy);color:#fff;border:0;border-bottom:1px solid #ffffff1c;border-radius:0;font-size:19px;font-weight:600;padding:17px 12px;text-align:center}
 .mi.tg.on{color:#ff9fbd}
 html[data-theme=ios] .mi{color:var(--fg);border-bottom-color:var(--line)}html[data-theme=ios] .mi.tg.on{color:#d4f5e2}
@@ -451,7 +455,7 @@ async function bulkEnts(arr){if(!db){for(const x of arr)mem.ents.push(x);return}
 async function entsBC0(mod,b,c){return db?R(st("ents").index("bc").getAll(IDBKeyRange.only([mod,b,c]))):mem.ents.filter(e=>e.mod===mod&&e.book===b&&e.chap===c)}
 const tl=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").length;
 async function entsBC(mod,b,c){const es=await entsBC0(mod,b,c);
- if(b>=39){const m0=typeof MODS!=="undefined"&&MODS.find(x=>x.id===mod);if(m0&&m0.type==="comm"&&!["NT-Commentary-Plainer-2.json","NT-Expanded-Bible-Study-3.json"].includes(m0.src))return []}
+ if(b>=39){const m0=typeof MODS!=="undefined"&&MODS.find(x=>x.id===mod);if(m0&&m0.type==="comm"&&!["NT-Expanded-Bible-Study-3.json"].includes(m0.src))return []}
  try{const m=typeof MODS!=="undefined"&&MODS.find(x=>x.id===mod);if(!m||m.type!=="comm"||m.src!=="ntcomplete.json"||b<39)return es;
   const dm=MODS.find(x=>x.src==="Deep-Bible-Commentary.json"||x.src==="ntdeepstudy.json");if(!dm)return es;
   const ds=await entsBC0(dm.id,b,c);if(!ds.length)return es;
@@ -697,8 +701,8 @@ function drawVbar(t){const vb=$("#vbar"),on=(t==="bible"||t==="comm")&&S.vc===tr
  vb.querySelectorAll("[data-vc]").forEach(b=>b.onclick=()=>{const id=b.dataset.vc;if(id==="+"){S.tab="more";S.sub="dl:comm";save();drawAll();return}if(actComm()[0].id===id){pickList("comm");return}S.cm=id;S.cs={};save();drawAll()})}
 function drawRb(){const el=$("#rb2"),on=S.tab==="bible"&&S.vc!==true&&mods("bible").length>0;el.style.display=on?"flex":"none";main.classList.toggle("rb",on);if(!on)return;
  const a=activeBibles()[0]||{};
- el.innerHTML=`<div class="rbp"><button class="v" id="rbv">${esc((a.short||"Bible").slice(0,8))}</button><button class="r" id="rbr">${esc(BKS[S.b].de)} &nbsp;${S.c} ▾</button></div><span class="sp"></span><button class="rbi" id="rba" aria-label="Listen">${ico("listen",20)}</button><button class="rbi" id="rbd" aria-label="Display"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button><button class="rbi" id="rbm_" aria-label="More">${ico("cust",20)}</button>`;
- $("#rbv").onclick=()=>transSheet("bible");$("#rbr").onclick=()=>openPicker("book");$("#rba").onclick=()=>auStart();$("#rbd").onclick=openSettings;$("#rbm_").onclick=e=>{e.stopPropagation();rbMenu()}}
+ el.innerHTML=`<div class="rbp"><button class="v" id="rbv">${esc((a.short||"Bible").slice(0,8))}</button><button class="r" id="rbr">${esc(BKS[S.b].de)} &nbsp;${S.c} ▾</button></div><span class="sp"></span><button class="rbi" id="rba" aria-label="Listen">${ico("listen",20)}</button><button class="rbi" id="rbaa" aria-label="Text size" style="font:700 15px Georgia,serif">Aa</button><button class="rbi" id="rbd" aria-label="Display"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button><button class="rbi" id="rbm_" aria-label="More">${ico("cust",20)}</button>`;
+ $("#rbv").onclick=()=>transSheet("bible");$("#rbr").onclick=()=>openPicker("book");$("#rba").onclick=()=>auStart();$("#rbd").onclick=openSettings;$("#rbaa").onclick=e=>{e.stopPropagation();aaPop()};$("#rbm_").onclick=e=>{e.stopPropagation();rbMenu()}}
 async function rbMenu(){const old=$("#rbm");if(old){old.remove();return}
  const d=document.createElement("div");d.id="rbm";const sn=S.sn!==false;
  const marks=await allOf("notes");const nh=marks.filter(x=>x.kind==="hl").length,nn=marks.filter(x=>x.kind==="note").length,nb=marks.filter(x=>x.kind==="bm").length;
@@ -855,6 +859,21 @@ function settingsMore(m){const hn=S.hn||{};const HC=["#ffd60a","#30d158","#0a84f
  m.querySelectorAll("[data-eye]").forEach(b=>b.onclick=()=>{const id=b.dataset.eye,md=MODS.find(x=>x.id===id);if(md.type==="bible"){S.sel={};S.sel[id]=true}else S.cm=id;save();const y=m.scrollTop;draw(true);openSettings();$("#sm").scrollTop=y});
  $("#jx").onclick=async()=>{const all=await allOf("notes");const f=new File([JSON.stringify({journal:all})],"bible-journal.json",{type:"application/json"});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;a.click()}}catch(e){}};
  $("#ji").onclick=()=>{const i=Object.assign(document.createElement("input"),{type:"file",accept:".json"});i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());for(const n of j.journal||[])await putOne("notes",n);alert("Imported "+(j.journal||[]).length+" entries.");draw(true)}catch(e){alert("Could not read this file.")}};i.click()}}
+
+function aaPop(){let o=$("#aapop");if(o){o.remove();return}
+ o=document.createElement("div");o.id="aapop";
+ const draw_=()=>{o.innerHTML=`<div class="aar"><button data-d="-1" aria-label="Smaller" style="font-size:15px">A</button><b>${S.fs}px</b><button data-d="1" aria-label="Larger" style="font-size:24px">A</button></div>
+ <div class="aar">${[["charter","Charter"],["serif","Serif"],["sans","Sans"]].map(([k,l])=>`<button class="${S.ff===k?"on":""}" data-ff="${k}">${l}</button>`).join("")}</div>
+ <div class="aar">${[[1.35,"Tight"],[1.55,"Normal"],[1.8,"Wide"]].map(([k,l])=>`<button class="${S.lh===k?"on":""}" data-lh="${k}">${l}</button>`).join("")}</div>
+ <div class="aar"><span>Strong’s numbers</span><button class="${S.sn===false?"":"on"}" data-sn="1">${S.sn===false?"Off":"On"}</button></div>
+ <div class="aar"><button data-more="1" style="flex:1">More display settings …</button></div>`;
+  o.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{S.fs=Math.max(13,Math.min(32,S.fs+ +b.dataset.d));save();applyTheme();draw_()});
+  o.querySelectorAll("[data-ff]").forEach(b=>b.onclick=()=>{S.ff=b.dataset.ff;save();applyTheme();draw_()});
+  o.querySelectorAll("[data-lh]").forEach(b=>b.onclick=()=>{S.lh=+b.dataset.lh;save();applyTheme();draw_()});
+  o.querySelectorAll("[data-sn]").forEach(b=>b.onclick=()=>{S.sn=S.sn===false;save();draw_();draw()});
+  o.querySelectorAll("[data-more]").forEach(b=>b.onclick=()=>{o.remove();openSettings()})};
+ draw_();document.body.append(o);
+ const off=e=>{if(!o.contains(e.target)&&e.target.id!=="rbaa"){o.remove();document.removeEventListener("click",off,true)}};setTimeout(()=>document.addEventListener("click",off,true),0)}
 function openSettings(){const m=$("#sm");$("#pk").style.display="none";m.style.display="block";$("#scrim").style.display="block";
  const sw=(id,on,t,d)=>`<div class="sr"><div>${t}<small>${d}</small></div><button class="sw${on?" on":""}" id="${id}"></button></div>`;
  const seg=(a,cur,key)=>`<div class="seg">${a.map(([k,l])=>`<button data-${key}="${k}" class="${String(cur)===String(k)?"on":""}">${l}</button>`).join("")}</div>`;
@@ -1356,14 +1375,14 @@ const BUNDLE=["kjv-strongs.json","lsg1910.json","strongs.json"];
 async function installBundle(msg){for(const f of BUNDLE){const c=CAT.find(x=>x.file===f);if(!c||MODS.some(m=>m.src===f))continue;const mod=await installCat(c,msg);MODS=(await allOf("mods")).sort((a,b)=>a.added-b.added);if(mod.type==="bible"&&mods("bible").length===1)S.sel[mod.id]=true}save()}
 let AIRUN=false;
 async function autoInstallAll(){if(AIRUN)return;AIRUN=true;
- const GONE=["candlish-1john.json", "alexander-hebrews.json", "nivac-pauline.json", "hodge-romans.json", "carson-matthew.json", "macarthur-nt.json", "Deep-Bible-Commentary.json", "NT-Reading-Edition.json", "NT-Phone-Edition-Expanded.json", "NT-Expanded-Version.json", "NT-Expanded-Bible-Study.json", "NT-Expanded-Bible-Study-2.json", "NT-Commentary-Plainer.json", "ntcomplete.json", "ntdeepstudy.json"];for(const m of MODS.filter(m=>GONE.includes(m.src))){try{await delMod(m.id)}catch(e){}}MODS=MODS.filter(m=>!GONE.includes(m.src));
+ const GONE=["NT-Commentary-Plainer-2.json","candlish-1john.json", "alexander-hebrews.json", "nivac-pauline.json", "hodge-romans.json", "carson-matthew.json", "macarthur-nt.json", "Deep-Bible-Commentary.json", "NT-Reading-Edition.json", "NT-Phone-Edition-Expanded.json", "NT-Expanded-Version.json", "NT-Expanded-Bible-Study.json", "NT-Expanded-Bible-Study-2.json", "NT-Commentary-Plainer.json", "ntcomplete.json", "ntdeepstudy.json"];for(const m of MODS.filter(m=>GONE.includes(m.src))){try{await delMod(m.id)}catch(e){}}MODS=MODS.filter(m=>!GONE.includes(m.src));
  const big=CAT.filter(c=>c.mb>=25),list=[...BUNDLE.map(f=>CAT.find(c=>c.file===f)),...CAT].filter((c,i,a)=>c&&c.mb<25&&c.type!=="other"&&a.indexOf(c)===i&&!MODS.some(m=>m.src===c.file));
  let ov=$("#aiov");if(!ov){ov=document.createElement("div");ov.id="aiov";document.body.append(ov)}
  const fail=[];let n=0;const tot=list.length;
  const ui=(t)=>{ov.innerHTML=`<div class="aic"><h3>Installing your library</h3><p class="mut">All Bibles, commentaries, lexicons and books are loaded once and then work offline. Keep the app open.</p><div class="pb2"><i style="width:${Math.round(n/Math.max(1,tot)*100)}%"></i></div><p><b>${n} / ${tot}</b></p><p class="mut" style="min-height:2.6em">${esc(t||"")}</p><button id="aix">Hide</button></div>`;const x=$("#aix");if(x)x.onclick=()=>ov.style.display="none"};
  ov.style.display="flex";ui("Starting …");
  for(const c of list){try{const mod=await installCat(c,t=>ui(t));MODS=(await allOf("mods")).sort((a,b)=>a.added-b.added);if(mod.type==="bible"&&!Object.keys(S.sel||{}).length)S.sel[mod.id]=true;if(n===0)drawAll()}catch(e){fail.push(c.title+": "+e.message)}n++;ui(c.title+" ✓")}
- {const pm=MODS.find(m=>m.src==="NT-Commentary-Plainer-2.json");if(pm&&!MODS.some(m=>m.id===S.cm)){S.cm=pm.id;S.cs={}}}S.ai=fail.length?S.ai:CAT.length+"v8";save();AIRUN=false;
+ {const pm=MODS.find(m=>m.src==="NT-Expanded-Bible-Study-3.json");if(pm&&!MODS.some(m=>m.id===S.cm)){S.cm=pm.id;S.cs={}}}S.ai=fail.length?S.ai:CAT.length+"v9";save();AIRUN=false;
  const bl=big.filter(c=>!MODS.some(m=>m.src===c.file));
  ov.innerHTML=`<div class="aic"><h3>${fail.length?"Done, with problems":"Library ready ✓"}</h3><p>${n-fail.length} of ${tot} installed.</p>${fail.length?`<p class="mut">${fail.slice(0,5).map(esc).join("<br>")}</p>`:""}${bl.length?`<p class="mut">Large files that must be imported from your device (Menu → Import): ${bl.map(c=>esc(c.file)).join(", ")}.</p>`:""}<button class="p" id="aix">Open</button></div>`;
  $("#aix").onclick=()=>{ov.remove();S.autoScroll=true;drawAll()}}
@@ -1421,7 +1440,6 @@ const CAT=[
  {file:"bridges-ps119.json",type:"comm",title:"Exposition of Psalm 119 – Charles Bridges",short:"Bridges",desc:"Verse by verse through Psalm 119.",mb:0.9},
  {file:"headings-nlt.json",type:"heads",title:"Section headings (from NLT Study Bible)",short:"Headings",desc:"Section titles for the whole Bible (2,400 headings), shown above passages in any Bible.",mb:0.1},
  {file:"NT-Expanded-Bible-Study-3.json",parts:["NT-Expanded-Bible-Study-3.json.gz"],type:"comm",lang:"Commentaries",title:"NT Expanded Bible Study",short:"NT Study",desc:"Complete New Testament, all 27 books: KJV verse, word-by-word notes with Greek, chapter overviews, expanded chapter studies, introductions and study aids. AI-written (Claude), so compare important points with a trusted commentary.",mb:14},
- {file:"NT-Commentary-Plainer-2.json",parts:["NT-Commentary-Plainer-2.json.gz"],type:"comm",lang:"Commentaries",title:"NT Commentary – Plainer",short:"Plainer",desc:"The full-length New Testament commentary in plainer language: verse-by-verse notes for all 27 books, with word notes and cross-references. AI-written (Claude); check important points against a trusted commentary.",mb:8},
  {file:"nivac-psalms2.json",type:"comm",title:"NIV Application Commentary – Psalms Vol. 2",short:"NIVAC-Ps2",desc:"Psalms 42–106.",mb:3},
  {file:"nivac-pentateuch.json",type:"comm",title:"NIV Application Commentary – Pentateuch",short:"NIVAC-Pent",desc:"Genesis, Exodus, Leviticus, Numbers, Deuteronomy.",mb:8.5},
  {file:"bridges-proverbs.json",type:"comm",title:"Charles Bridges – Exposition of Proverbs",short:"Prov-Bridges",desc:"Verse-by-verse commentary on Proverbs.",mb:1.4},
@@ -1618,7 +1636,7 @@ openDB().then(async()=>{MODS=(await allOf("mods")).sort((a,b)=>a.added-b.added);
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  try{if(location.protocol.startsWith("http")&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
  S.autoScroll=true;bindFrame();auBind();trBind();drawAll();
- if(S.ai!==CAT.length+"v8"&&location.protocol.startsWith("http"))setTimeout(autoInstallAll,400);
+ if(S.ai!==CAT.length+"v9"&&location.protocol.startsWith("http"))setTimeout(autoInstallAll,400);
  window.__bs={importJson,installCat,CAT,parseRef,parseChap,S,get MODS(){return MODS},importEpub,importText,allOf}});
 
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
