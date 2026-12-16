@@ -195,9 +195,18 @@ summary .r{color:var(--ref);margin-right:6px}
 #aapop .aar{display:flex;align-items:center;gap:6px}#aapop .aar>span{flex:1;color:var(--fg)}#aapop .aar b{flex:1;text-align:center;color:var(--fg)}
 #aapop button{flex:1;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;font-size:15px}
 #aapop button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.cm .nx-w2{margin-top:.55em}
+html[data-theme=ios] #bar .seg button.on{color:#111!important}
+#trb button{padding:4px 9px;font-size:11px;opacity:.8}
+#bar #cbv button.on{color:#2e7d5b!important}
+.cm{font-size:calc(var(--fs) + var(--cfs,0px))!important}
+html[data-theme=ios] .mi{background:transparent;color:var(--fg);text-align:left;font-size:17px;font-weight:500;padding:14px 18px;border-bottom:1px solid var(--line)}
+html[data-theme=ios] .mi:active{background:var(--sel)}
+html[data-theme=ios] .mi.tg.on{color:var(--acc);font-weight:700}
+a.sn.su{font:inherit!important;font-size:inherit!important;letter-spacing:inherit}
 .mi{display:block;width:100%;background:var(--navy);color:#fff;border:0;border-bottom:1px solid #ffffff1c;border-radius:0;font-size:19px;font-weight:600;padding:17px 12px;text-align:center}
 .mi.tg.on{color:#ff9fbd}
-html[data-theme=ios] .mi{color:var(--fg);border-bottom-color:var(--line)}html[data-theme=ios] .mi.tg.on{color:#d4f5e2}
+html[data-theme=ios] .mi.tg.on{color:var(--acc);font-weight:700}
 .msec{padding:14px 14px 8px;color:var(--mut);font-size:17px;background:var(--bg)}
 .mpage{margin:0 -14px}
 .bk{margin-bottom:6px}
@@ -453,9 +462,15 @@ async function delOne(s,id){if(!db){mem[s]=mem[s].filter(x=>x.id!==id);return}re
 async function bulkEnts(arr){if(!db){for(const x of arr)mem.ents.push(x);return}
  for(let i=0;i<arr.length;i+=150){await new Promise((ok,no)=>{const t=db.transaction("ents","readwrite"),s=t.objectStore("ents");arr.slice(i,i+150).forEach(x=>s.put(x));t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error||new Error("Speicher voll?"))})}}
 async function entsBC0(mod,b,c){return db?R(st("ents").index("bc").getAll(IDBKeyRange.only([mod,b,c]))):mem.ents.filter(e=>e.mod===mod&&e.book===b&&e.chap===c)}
+function splitNx(h){if(!h||h.indexOf("nx-w")<0)return h;
+ return h.replace(/<p class="nx-w">([\s\S]*?)<\/p>/g,(m,t)=>{if(t.length<520)return m;
+  const parts=t.split(/(?<=[.!?])\s+(?=[A-Z“"(])/);if(parts.length<5)return m;
+  const out=[];let cur="";for(const x of parts){cur+=(cur?" ":"")+x;if(cur.length>300){out.push(cur);cur=""}}if(cur)out.push(cur);
+  if(out.length>1&&out[out.length-1].length<120){const l=out.pop();out[out.length-1]+=" "+l}
+  return out.map((x,i)=>'<p class="nx-w'+(i?' nx-w2':'')+'">'+x+'</p>').join("")})}
 const tl=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").length;
 async function entsBC(mod,b,c){const es=await entsBC0(mod,b,c);
- if(b>=39){const m0=typeof MODS!=="undefined"&&MODS.find(x=>x.id===mod);if(m0&&m0.type==="comm"&&!["NT-Expanded-Bible-Study-6.json"].includes(m0.src))return []}
+ if(b>=39){const m0=typeof MODS!=="undefined"&&MODS.find(x=>x.id===mod);if(m0&&m0.type==="comm"&&!["NT-Expanded-Bible-Study-7.json"].includes(m0.src))return [];if(m0&&m0.src==="NT-Expanded-Bible-Study-7.json")return es.map(e=>({...e,html:splitNx(e.html)}))}
  try{const m=typeof MODS!=="undefined"&&MODS.find(x=>x.id===mod);if(!m||m.type!=="comm"||m.src!=="ntcomplete.json"||b<39)return es;
   const dm=MODS.find(x=>x.src==="Deep-Bible-Commentary.json"||x.src==="ntdeepstudy.json");if(!dm)return es;
   const ds=await entsBC0(dm.id,b,c);if(!ds.length)return es;
@@ -655,7 +670,7 @@ async function importEpub(file,type,msg){
 let MODS=[],S={tab:"bible",sub:"",b:42,c:1,v:1,sel:{},sn:true,theme:"sepia",fs:19,hist:[],cm:null,cs:{},par:"stack",lh:1.55,ff:"sans",rate:1,vo:{},read:{},days:[],ac:"green",ic:true,warm:false,awake:false,sq:{sc:"all",ts:"all"}};
 try{Object.assign(S,JSON.parse(localStorage.getItem("bs_state")||"{}"))}catch(e){}
 S.sub="";S.reader=null;if(["search","hist","reader"].includes(S.tab))S.tab="bible";
-const save=()=>{try{localStorage.setItem("bs_state",JSON.stringify({dx:S.dx,ai:S.ai,su:S.su,tb:S.tb,auto:S.auto,tab:S.tab,b:S.b,c:S.c,v:S.v,sel:S.sel,sn:S.sn,theme:S.theme,fs:S.fs,hist:S.hist,cm:S.cm,cs:S.cs,hd:S.hd,tr:S.tr,al:S.al,par:S.par,lh:S.lh,ff:S.ff,rate:S.rate,vo:S.vo,read:S.read,days:S.days,ac:S.ac,g1:S.g1,g3:S.g3,vl:S.vl,g2:S.g2,plan:S.plan,cl:S.cl,vc:S.vc,ic:S.ic,warm:S.warm,awake:S.awake,sq:S.sq}))}catch(e){}};
+const save=()=>{try{localStorage.setItem("bs_state",JSON.stringify({dx:S.dx,ai:S.ai,su:S.su,tb:S.tb,auto:S.auto,tab:S.tab,b:S.b,c:S.c,v:S.v,sel:S.sel,sn:S.sn,theme:S.theme,fs:S.fs,hist:S.hist,cm:S.cm,cs:S.cs,hd:S.hd,tr:S.tr,al:S.al,par:S.par,lh:S.lh,ff:S.ff,rate:S.rate,vo:S.vo,read:S.read,days:S.days,ac:S.ac,g1:S.g1,g3:S.g3,g4:S.g4,vl:S.vl,g2:S.g2,plan:S.plan,cl:S.cl,vc:S.vc,ic:S.ic,warm:S.warm,awake:S.awake,sq:S.sq}))}catch(e){}};
 const $=s=>document.querySelector(s),main=$("#main");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mods=t=>MODS.filter(m=>m.type===t);
@@ -685,7 +700,7 @@ const FF={sans:"'Source Sans 3',-apple-system,system-ui,sans-serif",system:"-app
 const AC={ios:["#e5e5ea","#2e7d5b","Classic blue"],green:["#2e7d5b","#2e7d5b","Green"],forest:["#1f5d3a","#1f5d3a","Forest"],teal:["#1f7a80","#1f7a80","Teal"],sky:["#2f8fc4","#2478ab","Sky blue"],blue:["#3f6e9a","#2f6fb5","Blue"],navy:["#243b6b","#2f4f9a","Navy"],indigo:["#4b4fa8","#4b4fa8","Indigo"],purple:["#9b59b6","#8e44ad","Violet"],plum:["#7a3b69","#7a3b69","Plum"],pink:["#d0577f","#c0446e","Rose"],red:["#a83a4a","#b03a48","Red"],orange:["#d9712c","#c4601e","Orange"],gold:["#b58a1f","#a07714","Gold"],brown:["#7b5233","#7b5233","Brown"],slate:["#2d3e50","#5b9bd5","Slate"],black:["#222222","#444444","Black"]};
 let WL=null;async function wake(){try{if(S.awake&&"wakeLock" in navigator&&!WL){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null})}else if(!S.awake&&WL){await WL.release();WL=null}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")wake()});
-function applyTheme(){const d=document.documentElement;if(!S.g3){S.g3=1;S.theme="ios";S.ac="ios";S.ff="charter";S.sn=S.sn;try{save()}catch(e){}}d.dataset.theme=S.theme==="auto"?(MQ&&MQ.matches?"dark":"sepia"):S.theme;d.dataset.ff=S.ff;if(!S.g2){S.ic=false;S.g2=1}if(!S.g1){if(!S.g3)S.ac="green";S.g1=1;try{save()}catch(e){}}const a=AC[S.ac]||AC.green;
+function applyTheme(){const d=document.documentElement;if(!S.g4){S.g4=1;S.su=true;try{save()}catch(e){}}try{d.style.setProperty("--cfs",(+localStorage.getItem("bs_cfs")||0)+"px")}catch(e){}if(!S.g3){S.g3=1;S.theme="ios";S.ac="ios";S.ff="charter";S.sn=S.sn;try{save()}catch(e){}}d.dataset.theme=S.theme==="auto"?(MQ&&MQ.matches?"dark":"sepia"):S.theme;d.dataset.ff=S.ff;if(!S.g2){S.ic=false;S.g2=1}if(!S.g1){if(!S.g3)S.ac="green";S.g1=1;try{save()}catch(e){}}const a=AC[S.ac]||AC.green;
  d.style.setProperty("--fs",S.fs+"px");d.style.setProperty("--lh",S.lh);d.style.setProperty("--ffam",FF[S.ff]||FF.sans);d.style.setProperty("--pc",a[0]);d.style.setProperty("--acc",a[1]);
  const w=$("#warm");if(w)w.style.display=S.warm?"block":"none";wake()}
 const actComm=()=>{const c=mods("comm");const o=c.find(m=>m.id===S.cm);return o?[o]:c.slice(0,1)};
@@ -863,17 +878,19 @@ function settingsMore(m){const hn=S.hn||{};const HC=["#ffd60a","#30d158","#0a84f
 function aaPop(){let o=$("#aapop");if(o){o.remove();return}
  o=document.createElement("div");o.id="aapop";
  const draw_=()=>{o.innerHTML=`<div class="aar"><button data-d="-1" aria-label="Smaller" style="font-size:15px">A</button><b>${S.fs}px</b><button data-d="1" aria-label="Larger" style="font-size:24px">A</button></div>
- <div class="aar">${[["charter","Charter"],["serif","Serif"],["sans","Sans"]].map(([k,l])=>`<button class="${S.ff===k?"on":""}" data-ff="${k}">${l}</button>`).join("")}</div>
+ <div class="aar"><select id="aaff" style="flex:1;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;font-size:15px;padding:0 8px">${[["sans","Source Sans"],["system","iPhone system"],["serif","Georgia"],["palatino","Palatino"],["iowan","Iowan Old Style"],["times","Times"],["charter","Charter"],["baskerville","Baskerville"],["hoefler","Hoefler Text"],["avenir","Avenir"],["helv","Helvetica Neue"],["trebuchet","Trebuchet"]].map(([k,l])=>`<option value="${k}"${S.ff===k?" selected":""}>${l}</option>`).join("")}</select></div>
  <div class="aar">${[[1.35,"Tight"],[1.55,"Normal"],[1.8,"Wide"]].map(([k,l])=>`<button class="${S.lh===k?"on":""}" data-lh="${k}">${l}</button>`).join("")}</div>
- <div class="aar"><span>Strong’s numbers</span><button class="${S.sn===false?"":"on"}" data-sn="1">${S.sn===false?"Off":"On"}</button></div>
+ <div class="aar"><span>Commentary text</span><button data-cd="-1" aria-label="Smaller commentary text">A−</button><button data-cd="1" aria-label="Larger commentary text">A+</button></div>
+ <div class="aar"><span>Strong’s</span>${[["off","Off"],["num","Numbers"],["ul","Underline"]].map(([k,l])=>`<button class="${(S.sn===false?"off":S.su?"ul":"num")===k?"on":""}" data-sm="${k}">${l}</button>`).join("")}</div>
  <div class="aar"><button data-more="1" style="flex:1">More display settings …</button></div>`;
   o.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{S.fs=Math.max(13,Math.min(32,S.fs+ +b.dataset.d));save();applyTheme();draw_()});
-  o.querySelectorAll("[data-ff]").forEach(b=>b.onclick=()=>{S.ff=b.dataset.ff;save();applyTheme();draw_()});
+  o.querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>{try{const v=Math.max(-3,Math.min(8,(+localStorage.getItem("bs_cfs")||0)+ +b.dataset.cd));localStorage.setItem("bs_cfs",v)}catch(e){}applyTheme()});
+  const sf=o.querySelector("#aaff");if(sf)sf.onchange=()=>{S.ff=sf.value;save();applyTheme()};
   o.querySelectorAll("[data-lh]").forEach(b=>b.onclick=()=>{S.lh=+b.dataset.lh;save();applyTheme();draw_()});
-  o.querySelectorAll("[data-sn]").forEach(b=>b.onclick=()=>{S.sn=S.sn===false;save();draw_();draw()});
+  o.querySelectorAll("[data-sm]").forEach(b=>b.onclick=()=>{const k=b.dataset.sm;S.sn=k!=="off";S.su=k==="ul";save();draw_();draw(true)});
   o.querySelectorAll("[data-more]").forEach(b=>b.onclick=()=>{o.remove();openSettings()})};
  draw_();document.body.append(o);
- const off=e=>{if(!o.contains(e.target)&&e.target.id!=="rbaa"){o.remove();document.removeEventListener("click",off,true)}};setTimeout(()=>document.addEventListener("click",off,true),0)}
+ const off=e=>{if(!o.contains(e.target)&&e.target.id!=="rbaa"&&e.target.id!=="caa"){o.remove();document.removeEventListener("click",off,true)}};setTimeout(()=>document.addEventListener("click",off,true),0)}
 function openSettings(){const m=$("#sm");$("#pk").style.display="none";m.style.display="block";$("#scrim").style.display="block";
  const sw=(id,on,t,d)=>`<div class="sr"><div>${t}<small>${d}</small></div><button class="sw${on?" on":""}" id="${id}"></button></div>`;
  const seg=(a,cur,key)=>`<div class="seg">${a.map(([k,l])=>`<button data-${key}="${k}" class="${String(cur)===String(k)?"on":""}">${l}</button>`).join("")}</div>`;
@@ -1233,7 +1250,7 @@ async function vComm(){
  let sel=actComm()[0];const lv=S.cl||"c";let auto=false;
  if(!av[sel.id]){const alt=cs.find(m=>av[m.id]);if(alt){sel=alt;auto=true}}
  const avl=cs.filter(m=>av[m.id]);
- let h=`<div class="row" style="justify-content:space-between;gap:8px;align-items:flex-start"><div class="chips" style="flex:1">${avl.length>1?avl.map(m=>`<button class="tg${m.id===sel.id?" on":""}" data-cc="${m.id}">${esc((m.short||m.title).slice(0,14))}</button>`).join(""):""}</div><button id="ca">Collapse all</button></div>`;
+ let h=`<div class="row" style="justify-content:space-between;gap:8px;align-items:flex-start"><div class="chips" style="flex:1">${avl.length>1?avl.map(m=>`<button class="tg${m.id===sel.id?" on":""}" data-cc="${m.id}">${esc((m.short||m.title).slice(0,14))}</button>`).join(""):""}</div><button id="caa" aria-label="Text size" style="font:700 15px Georgia,serif">Aa</button><button id="ca">Collapse all</button></div>`;
  if(auto)h+=`<p class="mut" style="margin:4px 0">Your selected commentary has nothing here – showing ${esc(sel.short||sel.title)}.</p>`;
  if(!avl.length)h+=`<p class="mut" style="margin:4px 0">No installed commentary covers ${esc(BKS[S.b].de)} ${S.c}.</p>`;
  h+=`<h3 class="ch" id="cpk" style="cursor:pointer">${esc(BKS[S.b].de)}${lv==="b"?"":" "+S.c+(lv==="v"&&S.v?","+S.v:"")} ▾</h3>`;
@@ -1248,7 +1265,7 @@ async function vComm(){
  main.innerHTML=`<div class="rs">${h}</div>`;
  main.querySelectorAll("[data-cc]").forEach(b=>b.onclick=()=>{S.cm=b.dataset.cc;S.cs={};save();draw()});
  if($("#cpk"))$("#cpk").onclick=()=>openPicker("book");
- const ca=$("#ca");if(ca){const d0=[...main.querySelectorAll("details")];if(d0.length>3&&d0.filter(d=>d.open).length<d0.length/2)ca.textContent="Expand all"}if(ca)ca.onclick=()=>{const ds=[...main.querySelectorAll("details")],open=ca.textContent==="Collapse all";ds.forEach(d=>d.open=!open);ca.textContent=open?"Expand all":"Collapse all"};
+ const caa=$("#caa");if(caa)caa.onclick=e=>{e.stopPropagation();aaPop()};const ca=$("#ca");if(ca){const d0=[...main.querySelectorAll("details")];if(d0.length>3&&d0.filter(d=>d.open).length<d0.length/2)ca.textContent="Expand all"}if(ca)ca.onclick=()=>{const ds=[...main.querySelectorAll("details")],open=ca.textContent==="Collapse all";ds.forEach(d=>d.open=!open);ca.textContent=open?"Expand all":"Collapse all"};
  const f=$("#first");if(f)setTimeout(()=>f.scrollIntoView({block:"start"}),30)}
 
 /* ================= Nachschlagewerke (Sonstiges) ================= */
@@ -1375,15 +1392,15 @@ const BUNDLE=["kjv-strongs.json","lsg1910.json","strongs.json"];
 async function installBundle(msg){for(const f of BUNDLE){const c=CAT.find(x=>x.file===f);if(!c||MODS.some(m=>m.src===f))continue;const mod=await installCat(c,msg);MODS=(await allOf("mods")).sort((a,b)=>a.added-b.added);if(mod.type==="bible"&&mods("bible").length===1)S.sel[mod.id]=true}save()}
 let AIRUN=false;
 async function autoInstallAll(){if(AIRUN)return;AIRUN=true;
- const GONE=["NT-Expanded-Bible-Study-5.json","NT-Expanded-Bible-Study-4.json","NT-Expanded-Bible-Study-3.json","NT-Commentary-Plainer-2.json","candlish-1john.json", "alexander-hebrews.json", "nivac-pauline.json", "hodge-romans.json", "carson-matthew.json", "macarthur-nt.json", "Deep-Bible-Commentary.json", "NT-Reading-Edition.json", "NT-Phone-Edition-Expanded.json", "NT-Expanded-Version.json", "NT-Expanded-Bible-Study.json", "NT-Expanded-Bible-Study-2.json", "NT-Commentary-Plainer.json", "ntcomplete.json", "ntdeepstudy.json"];for(const m of MODS.filter(m=>GONE.includes(m.src))){try{await delMod(m.id)}catch(e){}}MODS=MODS.filter(m=>!GONE.includes(m.src));
+ const GONE=["NT-Expanded-Bible-Study-6.json","NT-Expanded-Bible-Study-5.json","NT-Expanded-Bible-Study-4.json","NT-Expanded-Bible-Study-3.json","NT-Commentary-Plainer-2.json","candlish-1john.json", "alexander-hebrews.json", "nivac-pauline.json", "hodge-romans.json", "carson-matthew.json", "macarthur-nt.json", "Deep-Bible-Commentary.json", "NT-Reading-Edition.json", "NT-Phone-Edition-Expanded.json", "NT-Expanded-Version.json", "NT-Expanded-Bible-Study.json", "NT-Expanded-Bible-Study-2.json", "NT-Commentary-Plainer.json", "ntcomplete.json", "ntdeepstudy.json"];for(const m of MODS.filter(m=>GONE.includes(m.src))){try{await delMod(m.id)}catch(e){}}MODS=MODS.filter(m=>!GONE.includes(m.src));
  const big=CAT.filter(c=>c.mb>=25),list=[...BUNDLE.map(f=>CAT.find(c=>c.file===f)),...CAT].filter((c,i,a)=>c&&c.mb<25&&c.type!=="other"&&a.indexOf(c)===i&&!MODS.some(m=>m.src===c.file));
- if(!list.length){S.ai=CAT.length+"v12";save();AIRUN=false;drawAll();return}
+ if(!list.length){S.ai=CAT.length+"v13";save();AIRUN=false;drawAll();return}
  let ov=$("#aiov");if(!ov){ov=document.createElement("div");ov.id="aiov";document.body.append(ov)}
  const fail=[];let n=0;const tot=list.length;
  const ui=(t)=>{ov.innerHTML=`<div class="aic"><h3>Installing your library</h3><p class="mut">All Bibles, commentaries, lexicons and books are loaded once and then work offline. Keep the app open.</p><div class="pb2"><i style="width:${Math.round(n/Math.max(1,tot)*100)}%"></i></div><p><b>${n} / ${tot}</b></p><p class="mut" style="min-height:2.6em">${esc(t||"")}</p><button id="aix">Hide</button></div>`;const x=$("#aix");if(x)x.onclick=()=>ov.style.display="none"};
  ov.style.display="flex";ui("Starting …");
  for(const c of list){try{const mod=await installCat(c,t=>ui(t));MODS=(await allOf("mods")).sort((a,b)=>a.added-b.added);if(mod.type==="bible"&&!Object.keys(S.sel||{}).length)S.sel[mod.id]=true;if(n===0)drawAll()}catch(e){fail.push(c.title+": "+e.message)}n++;ui(c.title+" ✓")}
- {const pm=MODS.find(m=>m.src==="NT-Expanded-Bible-Study-6.json");if(pm&&!MODS.some(m=>m.id===S.cm)){S.cm=pm.id;S.cs={}}}S.ai=CAT.length+"v12";save();AIRUN=false;
+ {const pm=MODS.find(m=>m.src==="NT-Expanded-Bible-Study-7.json");if(pm&&!MODS.some(m=>m.id===S.cm)){S.cm=pm.id;S.cs={}}}S.ai=CAT.length+"v13";save();AIRUN=false;
  const bl=big.filter(c=>!MODS.some(m=>m.src===c.file));
  ov.innerHTML=`<div class="aic"><h3>${fail.length?"Done, with problems":"Library ready ✓"}</h3><p>${n-fail.length} of ${tot} installed.</p>${fail.length?`<p class="mut">${fail.slice(0,5).map(esc).join("<br>")}</p>`:""}${bl.length?`<p class="mut">Large files that must be imported from your device (Menu → Import): ${bl.map(c=>esc(c.file)).join(", ")}.</p>`:""}<button class="p" id="aix">Open</button></div>`;
  $("#aix").onclick=()=>{ov.remove();S.autoScroll=true;drawAll()}}
@@ -1440,7 +1457,7 @@ const CAT=[
  {file:"amp-notes.json",type:"comm",title:"Amplified Study Bible – Notes",short:"AMP-N",desc:"6,300 notes from your Amplified Study Bible.",mb:2.0},
  {file:"bridges-ps119.json",type:"comm",title:"Exposition of Psalm 119 – Charles Bridges",short:"Bridges",desc:"Verse by verse through Psalm 119.",mb:0.9},
  {file:"headings-nlt.json",type:"heads",title:"Section headings (from NLT Study Bible)",short:"Headings",desc:"Section titles for the whole Bible (2,400 headings), shown above passages in any Bible.",mb:0.1},
- {file:"NT-Expanded-Bible-Study-6.json",parts:["NT-Expanded-Bible-Study-6.json.gz"],type:"comm",lang:"Commentaries",title:"NT Expanded Bible Study",short:"NT Study",desc:"Complete New Testament, all 27 books: KJV verse, word-by-word notes with Greek, chapter overviews, expanded chapter studies, introductions and study aids. AI-written (Claude), so compare important points with a trusted commentary.",mb:14},
+ {file:"NT-Expanded-Bible-Study-7.json",parts:["NT-Expanded-Bible-Study-7.json.gz"],type:"comm",lang:"Commentaries",title:"NT Expanded Bible Study",short:"NT Study",desc:"Complete New Testament, all 27 books: KJV verse, word-by-word notes with Greek, chapter overviews, expanded chapter studies, introductions and study aids. AI-written (Claude), so compare important points with a trusted commentary.",mb:14},
  {file:"nivac-psalms2.json",type:"comm",title:"NIV Application Commentary – Psalms Vol. 2",short:"NIVAC-Ps2",desc:"Psalms 42–106.",mb:3},
  {file:"nivac-pentateuch.json",type:"comm",title:"NIV Application Commentary – Pentateuch",short:"NIVAC-Pent",desc:"Genesis, Exodus, Leviticus, Numbers, Deuteronomy.",mb:8.5},
  {file:"bridges-proverbs.json",type:"comm",title:"Charles Bridges – Exposition of Proverbs",short:"Prov-Bridges",desc:"Verse-by-verse commentary on Proverbs.",mb:1.4},
@@ -1566,7 +1583,7 @@ async function vMore(){const s=S.sub;
   const PLANS={all:["Whole Bible",0,66],nt:["New Testament",39,66],ot:["Old Testament",0,39],ps:["Psalms & Proverbs",18,20]};const pl=PLANS[S.plan]?S.plan:"all",pr_=PLANS[pl];const all=[];BKS.forEach((b,i)=>{if(i<pr_[1]||i>=pr_[2])return;if(pl==="ps"&&i!==18&&i!==19)return;for(let c=1;c<=b.n;c++)all.push([i,c])});const done=all.filter(([b,c])=>S.read[b+":"+c]).length;
   const next=all.filter(([b,c])=>!S.read[b+":"+c]).slice(0,3);const pc=Math.round(done/all.length*100);
   await page(`<h3 class="ch">Daily</h3>
-  <div class="card"><div class="mut">Verse of the day</div><p class="big">${esc(vt||"Install a Bible to see the verse.")}</p><b>${esc(refName(vb,vc,vv))}</b><div class="row" style="margin-top:8px"><button id="vg">Read</button><button id="va">🔊 Read aloud</button></div></div>
+  <div class="card"><div class="mut">Verse of the day</div><p class="big">${esc((vt||"").replace(/\[\[[\s\S]*?\]\]\s*/g,"").trim()||"Install a Bible to see the verse.")}</p><b>${esc(refName(vb,vc,vv))}</b><div class="row" style="margin-top:8px"><button id="vg">Read</button><button id="va">🔊 Read aloud</button></div></div>
   <div class="card"><b>Continue reading</b><p class="mut">Last: ${esc(refName(S.b,S.c))}</p><button class="p" id="wl">Open ${esc(refName(S.b,S.c))}</button></div>
   <div class="card"><b>Reading plan</b><div class="row" style="margin:6px 0">${Object.entries(PLANS).map(([k,v])=>`<button class="tg${k===pl?" on":""}" data-plan="${k}">${v[0]}</button>`).join("")}</div><div class="pb2"><i style="width:${pc}%"></i></div><div class="mut">${done} of ${all.length} chapters read (${pc} %) · Streak: ${streak()} day(s)</div>
    <p class="mut" style="margin-top:8px">Up next:</p><div class="row">${next.map(([b,c])=>`<button data-pl="${b}:${c}">${esc(refShort(b,c))}</button>`).join("")||"<span class=mut>All read 🎉</span>"}</div>
@@ -1637,7 +1654,7 @@ openDB().then(async()=>{MODS=(await allOf("mods")).sort((a,b)=>a.added-b.added);
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  try{if(location.protocol.startsWith("http")&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
  S.autoScroll=true;bindFrame();auBind();trBind();drawAll();
- if(S.ai!==CAT.length+"v12"&&location.protocol.startsWith("http"))setTimeout(autoInstallAll,400);
+ if(S.ai!==CAT.length+"v13"&&location.protocol.startsWith("http"))setTimeout(autoInstallAll,400);
  window.__bs={importJson,installCat,CAT,parseRef,parseChap,S,get MODS(){return MODS},importEpub,importText,allOf}});
 
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
