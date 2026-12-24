@@ -313,7 +313,7 @@ mark{background:#ffe27a;color:#222}
 .rs a.xref{color:#1f8a3a!important;text-decoration:underline!important;border-bottom:0!important}
 .rs a.sn{color:#1f8a3a}
 /* Referenz-Optik: Deeper-Study-Kasten, eingerückte Punkte, Pfeil-Listen */
-.cm .ndeeper{background:color-mix(in srgb,#8fa3b0 36%,var(--bg));border:2px solid color-mix(in srgb,var(--fg) 65%,var(--bg));padding:.6em .8em .8em;margin:18px 0;text-align:justify}
+.cm .ndeeper{background:#cbd8df;color:#1e2326;border:2px solid #2a2f33;border-radius:2px;padding:.6em .8em .8em;margin:18px 0;text-align:justify}
 .cm .ndl{font-variant:small-caps;font-size:1.45em;font-weight:800;letter-spacing:.03em;margin:.1em 0 .5em;text-align:left}
 .cm .ndt{margin:.4em 0}
 .cm .di,.cm .bl,.cm .dq2{margin:.15em 0 .15em 2.6em;text-indent:0;text-align:justify}
@@ -372,6 +372,85 @@ mark{background:#ffe27a;color:#222}
 .cm .nx-w b.hq{color:inherit}
 .cm b.hk{color:color-mix(in srgb,#b0621c 85%,var(--fg))}
 .cm span.hr{color:color-mix(in srgb,#7a52b3 80%,var(--fg))}
+
+/* EPUB colours kept in app */
+.cm{--ink:#2b2418;--paper:#fbf7ee;--gold:#8a6a1f;--gold2:#b8902f;--rule:#d9c898;--tint:#f4ecd8;--green:#4e6b27;--soft:#6b604b;color:var(--ink)}
+.cm a{color:var(--gold)}
+.cm h1:after{background:var(--gold2)}
+.cm h2{color:var(--gold)}
+.cm body>h2:first-child{border-bottom:1px solid var(--rule)}
+.cm h3{background:var(--tint);border-left:4px solid var(--gold2);border-radius:0 4px 4px 0}
+.cm .ov{border:1px solid var(--rule);background:#fffdf7;border-radius:8px}
+.cm .chapter-expansion{border:1px dashed var(--rule);border-radius:8px;background:#fdfaf2}
+.cm .chapter-expansion h2{color:var(--green)}
+.cm p.v{border-left:3px solid var(--rule);background:linear-gradient(90deg,#f8f1de,rgba(248,241,222,0));border-radius:0 4px 4px 0}
+.cm p.v sup{color:var(--gold)}
+.cm p.v.key{border-left:4px solid var(--gold2);background:linear-gradient(90deg,#f3e6bd,rgba(243,230,189,0))}
+.cm p.v.key sup{color:#a3731a}
+.cm>b:first-child{color:#5b4410}
+.cm>b.r{color:#fff;background:var(--gold2);border-radius:3px}
+.cm>b.r+b{color:#5b4410}
+.cm i{color:#3b4a1f}
+.cm.wim{border-left:3px solid var(--green);background:#f1f4e6;border-radius:0 6px 6px 0}
+.cm.wim>b:first-child{color:var(--green)}
+.cm .r,.cm .ref{color:var(--green)}
+.cm .note{color:var(--soft)}
+.cm .nav{border-top:1px solid var(--rule)}
+.cm .titlepage{border-top:2px solid var(--gold2);border-bottom:2px solid var(--gold2)}
+.cm .titlepage .kicker{color:var(--gold)}
+.cm .titlepage .orn{color:var(--gold2)}
+.cm .titlepage .sub{color:var(--gold)}
+.cm .titlepage .tag{color:var(--soft)}
+.cm .howto h2{color:var(--green)}
+.cm .cta a{border:2px solid var(--gold2);border-radius:999px;color:var(--gold)}
+.cm .lead{color:var(--soft)}
+.cm h2.grp{color:#fff;background:var(--gold);border-radius:5px}
+.cm .book{border:1px solid var(--rule);border-radius:8px;background:#fffdf7}
+.cm .book h3{background:none;border:0}
+.cm .book h3 a{color:#5b4410}
+.cm .book .line{color:var(--soft)}
+.cm .book .links span{color:var(--rule)}
+.cm .book .chips a{border:1px solid var(--rule);border-radius:5px;background:#fff;color:var(--gold)}
+.cm{background:#1c1a15;color:#e9e2d0}
+.cm .ov,.cm .book,.cm .chapter-expansion{background:#23201a}
+.cm p.v{background:linear-gradient(90deg,#2d2819,rgba(45,40,25,0))}
+.cm p.v.key{background:linear-gradient(90deg,#3b3216,rgba(59,50,22,0))}
+.cm>b:first-child,.cm>b.r+b,.cm .book h3 a{color:#e8cf8e}
+.cm>b.r{color:#1c1a15}
+.cm i{color:#c4d49a}
+.cm.wim{background:#232a18}
+.cm h2.grp{color:#1c1a15}
+.cm .book .chips a{background:#1c1a15}
+.cm .titlepage{border-color:var(--gold2)}
+.cm i.gk{color:#1f6670}
+.cm span.integrated-topic{color:inherit}
+.cm b.r{color:#8a1c1c}
+.cm>b{color:inherit}
+.cm b.hq{color:inherit}
+.cm b.hk{color:#8a4b00}
+.cm i.gk,.cm i.gk{color:#2e7d32}
+.cm span.hr{color:#7b4fa3}
+.cm .integrated-topic{color:#8a4b00}
+.cm.wim>b{color:#8a1c1c}
+.cm b.r,.cm.wim>b{color:#ff8a80}
+.cm b.hk,.cm .integrated-topic{color:#ffb74d}
+.cm i.gk,.cm i.gk{color:#81c784}
+.cm span.hr{color:#c9a0e8}
+.cm .bgrid a{border:1px solid var(--rule);border-radius:8px;background:#fffdf7;color:#5b4410}
+.cm .jump a{border:1px solid var(--gold2);border-radius:999px}
+.cm .chips a{border:1px solid var(--rule);border-radius:6px}
+.cm .tch h3 a{color:#5b4410}
+.cm a.ref{color:#7b4fa3}
+.cm a.ref{color:#c9a0e8}
+.cm b.new{color:#b45309}
+.cm b.new{color:#f0b060}
+.cm div.ndeeper{border:1px solid #789;background:#dde5ea;color:#1c2226}
+.cm div.ndeeper{background:#1f2a30;color:#dde5ea}
+.cm table.cmp{border-collapse:collapse}
+.cm table.cmp th,.cm table.cmp td{border-bottom:1px solid #99a}
+.cm b.em{color:inherit}
+.cm table.cmp span.hr,.cm table.cmp a.ref{color:#7b4fa3}
+.cm table.cmp span.hr,.cm table.cmp a.ref{color:#c9a0e8}
 </style>
 </head>
 <body>
@@ -1429,13 +1508,13 @@ let AIRUN=false;
 async function autoInstallAll(){if(AIRUN)return;AIRUN=true;
  const GONE=["NT-Expanded-Bible-Study-14.json","OT-Expanded-Bible-Study-6.json","OT-Expanded-Bible-Study-2.json","OT-Expanded-Bible-Study-3.json","OT-Expanded-Bible-Study-4.json","OT-Expanded-Bible-Study-5.json","NT-Expanded-Bible-Study-13.json","OT-Expanded-Bible-Study-1.json","NT-Phone-2.json","NT-Expanded-Bible-Study-12.json","NT-Phone-1.json","NT-Expanded-Bible-Study-11.json","NT-Expanded-Bible-Study-10.json","NT-Expanded-Bible-Study-9.json","NT-Expanded-Bible-Study-8.json","NT-Expanded-Bible-Study-7.json","NT-Expanded-Bible-Study-6.json","NT-Expanded-Bible-Study-5.json","NT-Expanded-Bible-Study-4.json","NT-Expanded-Bible-Study-3.json","NT-Commentary-Plainer-2.json","candlish-1john.json", "alexander-hebrews.json", "nivac-pauline.json", "hodge-romans.json", "carson-matthew.json", "macarthur-nt.json", "Deep-Bible-Commentary.json", "NT-Reading-Edition.json", "NT-Phone-Edition-Expanded.json", "NT-Expanded-Version.json", "NT-Expanded-Bible-Study.json", "NT-Expanded-Bible-Study-2.json", "NT-Commentary-Plainer.json", "ntcomplete.json", "ntdeepstudy.json"];for(const m of MODS.filter(m=>GONE.includes(m.src))){try{await delMod(m.id)}catch(e){}}MODS=MODS.filter(m=>!GONE.includes(m.src));
  const big=CAT.filter(c=>c.mb>=25),list=[...BUNDLE.map(f=>CAT.find(c=>c.file===f)),...CAT].filter((c,i,a)=>c&&c.mb<25&&c.type!=="other"&&a.indexOf(c)===i&&!MODS.some(m=>m.src===c.file));
- if(!list.length){S.ai=CAT.length+"v28";save();AIRUN=false;drawAll();return}
+ if(!list.length){S.ai=CAT.length+"v31";save();AIRUN=false;drawAll();return}
  let ov=$("#aiov");if(!ov){ov=document.createElement("div");ov.id="aiov";document.body.append(ov)}
  const fail=[];let n=0;const tot=list.length;
  const ui=(t)=>{ov.innerHTML=`<div class="aic"><h3>Installing your library</h3><p class="mut">All Bibles, commentaries, lexicons and books are loaded once and then work offline. Keep the app open.</p><div class="pb2"><i style="width:${Math.round(n/Math.max(1,tot)*100)}%"></i></div><p><b>${n} / ${tot}</b></p><p class="mut" style="min-height:2.6em">${esc(t||"")}</p><button id="aix">Hide</button></div>`;const x=$("#aix");if(x)x.onclick=()=>ov.style.display="none"};
  ov.style.display="flex";ui("Starting …");
  for(const c of list){try{const mod=await installCat(c,t=>ui(t));MODS=(await allOf("mods")).sort((a,b)=>a.added-b.added);if(mod.type==="bible"&&!Object.keys(S.sel||{}).length)S.sel[mod.id]=true;if(n===0)drawAll()}catch(e){fail.push(c.title+": "+e.message)}n++;ui(c.title+" ✓")}
- {const pm=MODS.find(m=>m.src==="NT-Expanded-Bible-Study-16.json");if(pm&&!MODS.some(m=>m.id===S.cm)){S.cm=pm.id;S.cs={}}}S.ai=CAT.length+"v28";save();AIRUN=false;
+ {const pm=MODS.find(m=>m.src==="NT-Expanded-Bible-Study-16.json");if(pm&&!MODS.some(m=>m.id===S.cm)){S.cm=pm.id;S.cs={}}}S.ai=CAT.length+"v31";save();AIRUN=false;
  const bl=big.filter(c=>!MODS.some(m=>m.src===c.file));
  ov.innerHTML=`<div class="aic"><h3>${fail.length?"Done, with problems":"Library ready ✓"}</h3><p>${n-fail.length} of ${tot} installed.</p>${fail.length?`<p class="mut">${fail.slice(0,5).map(esc).join("<br>")}</p>`:""}${bl.length?`<p class="mut">Large files that must be imported from your device (Menu → Import): ${bl.map(c=>esc(c.file)).join(", ")}.</p>`:""}<button class="p" id="aix">Open</button></div>`;
  $("#aix").onclick=()=>{ov.remove();S.autoScroll=true;drawAll()}}
@@ -1492,8 +1571,8 @@ const CAT=[
  {file:"amp-notes.json",type:"comm",title:"Amplified Study Bible – Notes",short:"AMP-N",desc:"6,300 notes from your Amplified Study Bible.",mb:2.0},
  {file:"bridges-ps119.json",type:"comm",title:"Exposition of Psalm 119 – Charles Bridges",short:"Bridges",desc:"Verse by verse through Psalm 119.",mb:0.9},
  {file:"headings-nlt.json",type:"heads",title:"Section headings (from NLT Study Bible)",short:"Headings",desc:"Section titles for the whole Bible (2,400 headings), shown above passages in any Bible.",mb:0.1},
- {file:"OT-Expanded-Bible-Study-7.json",parts:["OT-Expanded-Bible-Study-7.json.gz"],type:"comm",lang:"Commentaries",title:"OT Expanded Bible Study",short:"OT Study",desc:"Complete Old Testament, all 39 books: KJV verse, word-by-word notes with Hebrew, chapter overviews, expanded chapter studies, introductions and study aids. AI-written (Claude), so compare important points with a trusted commentary.",mb:17.0},
- {file:"NT-Expanded-Bible-Study-16.json",parts:["NT-Expanded-Bible-Study-16.json.gz"],type:"comm",lang:"Commentaries",title:"NT Expanded Bible Study",short:"NT Study",desc:"Complete New Testament, all 27 books: KJV verse, word-by-word notes with Greek, chapter overviews, expanded chapter studies, introductions and study aids. AI-written (Claude), so compare important points with a trusted commentary.",mb:23.2},
+ {file:"OT-Expanded-Bible-Study-7.json",parts:["OT-Expanded-Bible-Study-7.json.gz"],type:"comm",lang:"Commentaries",title:"OT Expanded Bible Study",short:"OT Study",desc:"Complete Old Testament, all 39 books: KJV verse, word-by-word notes with Hebrew, chapter overviews, expanded chapter studies, introductions and study aids. AI-written (Claude), so compare important points with a trusted commentary.",mb:17.5},
+ {file:"NT-Expanded-Bible-Study-16.json",parts:["NT-Expanded-Bible-Study-16.json.gz"],type:"comm",lang:"Commentaries",title:"NT Expanded Bible Study",short:"NT Study",desc:"Complete New Testament, all 27 books: KJV verse, word-by-word notes with Greek, chapter overviews, expanded chapter studies, introductions and study aids. AI-written (Claude), so compare important points with a trusted commentary.",mb:23.4},
  {file:"nivac-psalms2.json",type:"comm",title:"NIV Application Commentary – Psalms Vol. 2",short:"NIVAC-Ps2",desc:"Psalms 42–106.",mb:3},
  {file:"nivac-pentateuch.json",type:"comm",title:"NIV Application Commentary – Pentateuch",short:"NIVAC-Pent",desc:"Genesis, Exodus, Leviticus, Numbers, Deuteronomy.",mb:8.5},
  {file:"bridges-proverbs.json",type:"comm",title:"Charles Bridges – Exposition of Proverbs",short:"Prov-Bridges",desc:"Verse-by-verse commentary on Proverbs.",mb:1.4},
@@ -1690,7 +1769,7 @@ openDB().then(async()=>{MODS=(await allOf("mods")).sort((a,b)=>a.added-b.added);
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  try{if(location.protocol.startsWith("http")&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
  S.autoScroll=true;bindFrame();auBind();trBind();drawAll();
- if(S.ai!==CAT.length+"v28"&&location.protocol.startsWith("http"))setTimeout(autoInstallAll,400);
+ if(S.ai!==CAT.length+"v31"&&location.protocol.startsWith("http"))setTimeout(autoInstallAll,400);
  window.__bs={importJson,installCat,CAT,parseRef,parseChap,S,get MODS(){return MODS},importEpub,importText,allOf}});
 
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
