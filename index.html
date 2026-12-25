@@ -465,6 +465,13 @@ html[data-theme=black] .cm p.v,html[data-theme=black] .cm .ov,html[data-theme=bl
 /* Cream reading background for commentary on dark themes */
 html[data-theme=black] .cm,html[data-theme=dark] .cm{background:#fbf7ee !important;color:#2b2418 !important;border-radius:10px;padding:12px 14px}
 html[data-theme=black] .cm *,html[data-theme=dark] .cm *{color:inherit}
+
+/* Reading style matching the reference apps: cream panel, dark text, bold phrase leads, green verse numbers */
+.cm{background:#f9f7f1 !important;color:#2b2418 !important;border-radius:10px;padding:12px 14px}
+.cm p{color:#2b2418}
+.cm b{color:#1d1a14 !important}
+.cm .nx-vn{color:#6b8f2e !important}
+.cm a{color:#2e7d4f}
 </style>
 </head>
 <body>
@@ -1522,13 +1529,13 @@ let AIRUN=false;
 async function autoInstallAll(){if(AIRUN)return;AIRUN=true;
  const GONE=["NT-Expanded-Bible-Study-14.json","OT-Expanded-Bible-Study-6.json","OT-Expanded-Bible-Study-2.json","OT-Expanded-Bible-Study-3.json","OT-Expanded-Bible-Study-4.json","OT-Expanded-Bible-Study-5.json","NT-Expanded-Bible-Study-13.json","OT-Expanded-Bible-Study-1.json","NT-Phone-2.json","NT-Expanded-Bible-Study-12.json","NT-Phone-1.json","NT-Expanded-Bible-Study-11.json","NT-Expanded-Bible-Study-10.json","NT-Expanded-Bible-Study-9.json","NT-Expanded-Bible-Study-8.json","NT-Expanded-Bible-Study-7.json","NT-Expanded-Bible-Study-6.json","NT-Expanded-Bible-Study-5.json","NT-Expanded-Bible-Study-4.json","NT-Expanded-Bible-Study-3.json","NT-Commentary-Plainer-2.json","candlish-1john.json", "alexander-hebrews.json", "nivac-pauline.json", "hodge-romans.json", "carson-matthew.json", "macarthur-nt.json", "Deep-Bible-Commentary.json", "NT-Reading-Edition.json", "NT-Phone-Edition-Expanded.json", "NT-Expanded-Version.json", "NT-Expanded-Bible-Study.json", "NT-Expanded-Bible-Study-2.json", "NT-Commentary-Plainer.json", "ntcomplete.json", "ntdeepstudy.json"];for(const m of MODS.filter(m=>GONE.includes(m.src))){try{await delMod(m.id)}catch(e){}}MODS=MODS.filter(m=>!GONE.includes(m.src));
  const big=CAT.filter(c=>c.mb>=25),list=[...BUNDLE.map(f=>CAT.find(c=>c.file===f)),...CAT].filter((c,i,a)=>c&&c.mb<25&&c.type!=="other"&&a.indexOf(c)===i&&!MODS.some(m=>m.src===c.file));
- if(!list.length){S.ai=CAT.length+"v35";save();AIRUN=false;drawAll();return}
+ if(!list.length){S.ai=CAT.length+"v36";save();AIRUN=false;drawAll();return}
  let ov=$("#aiov");if(!ov){ov=document.createElement("div");ov.id="aiov";document.body.append(ov)}
  const fail=[];let n=0;const tot=list.length;
  const ui=(t)=>{ov.innerHTML=`<div class="aic"><h3>Installing your library</h3><p class="mut">All Bibles, commentaries, lexicons and books are loaded once and then work offline. Keep the app open.</p><div class="pb2"><i style="width:${Math.round(n/Math.max(1,tot)*100)}%"></i></div><p><b>${n} / ${tot}</b></p><p class="mut" style="min-height:2.6em">${esc(t||"")}</p><button id="aix">Hide</button></div>`;const x=$("#aix");if(x)x.onclick=()=>ov.style.display="none"};
  ov.style.display="flex";ui("Starting …");
  for(const c of list){try{const mod=await installCat(c,t=>ui(t));MODS=(await allOf("mods")).sort((a,b)=>a.added-b.added);if(mod.type==="bible"&&!Object.keys(S.sel||{}).length)S.sel[mod.id]=true;if(n===0)drawAll()}catch(e){fail.push(c.title+": "+e.message)}n++;ui(c.title+" ✓")}
- {const pm=MODS.find(m=>m.src==="NT-Expanded-Bible-Study-16.json");if(pm&&!MODS.some(m=>m.id===S.cm)){S.cm=pm.id;S.cs={}}}S.ai=CAT.length+"v35";save();AIRUN=false;
+ {const pm=MODS.find(m=>m.src==="NT-Expanded-Bible-Study-16.json");if(pm&&!MODS.some(m=>m.id===S.cm)){S.cm=pm.id;S.cs={}}}S.ai=CAT.length+"v36";save();AIRUN=false;
  const bl=big.filter(c=>!MODS.some(m=>m.src===c.file));
  ov.innerHTML=`<div class="aic"><h3>${fail.length?"Done, with problems":"Library ready ✓"}</h3><p>${n-fail.length} of ${tot} installed.</p>${fail.length?`<p class="mut">${fail.slice(0,5).map(esc).join("<br>")}</p>`:""}${bl.length?`<p class="mut">Large files that must be imported from your device (Menu → Import): ${bl.map(c=>esc(c.file)).join(", ")}.</p>`:""}<button class="p" id="aix">Open</button></div>`;
  $("#aix").onclick=()=>{ov.remove();S.autoScroll=true;drawAll()}}
@@ -1783,7 +1790,7 @@ openDB().then(async()=>{MODS=(await allOf("mods")).sort((a,b)=>a.added-b.added);
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  try{if(location.protocol.startsWith("http")&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
  S.autoScroll=true;bindFrame();auBind();trBind();drawAll();
- if(S.ai!==CAT.length+"v35"&&location.protocol.startsWith("http"))setTimeout(autoInstallAll,400);
+ if(S.ai!==CAT.length+"v36"&&location.protocol.startsWith("http"))setTimeout(autoInstallAll,400);
  window.__bs={importJson,installCat,CAT,parseRef,parseChap,S,get MODS(){return MODS},importEpub,importText,allOf}});
 
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
